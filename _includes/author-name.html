@@ -1,0 +1,10 @@
+{% if include.author == include.me -%}
+  <strong>Janggun Lee</strong>
+{%- elsif include.author contains " " -%}
+  {{ include.author }}
+{%- elsif include.author contains "." -%}
+  {%- assign _parts = include.author | split: "." -%}
+  {{ _parts[0] | capitalize }} {{ _parts[1] | capitalize }}
+{%- else -%}
+  {{ include.author | capitalize }}
+{%- endif %}

@@ -5,32 +5,25 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
+{% assign me = "janggun.lee" %}
+{% assign my_papers = site.data.papers | where_exp: "p", "p.authors contains me" %}
+
+{% if site.author.googlescholar %}
+  <div class="wordwrap">
+    See also my <a href="{{ site.author.googlescholar }}">Google Scholar profile</a>.
+  </div>
 {% endif %}
 
+{% assign years = my_papers | map: "year" | uniq | sort | reverse %}
 
-
+{% for y in years %}
+  <h2 id="year-{{ y }}">{{ y }}</h2>
+  <ul class="publication-list">
+  {% assign year_papers = my_papers | where: "year", y %}
+  {% for paper in year_papers %}
+    {% include publication-entry.html paper=paper me=me %}
+  {% endfor %}
+  </ul>
+{% endfor %}

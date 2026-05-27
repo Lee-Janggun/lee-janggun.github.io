@@ -1,0 +1,25 @@
+{%- assign p = include.paper -%}
+<li class="publication-entry">
+  <div class="pub-title">{{ p.title | markdownify | strip_html | strip }}</div>
+
+  <div class="pub-authors">
+    {%- for author in p.authors -%}
+      {%- include author-name.html author=author me=include.me -%}
+      {%- unless forloop.last %}, {% endunless -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="pub-venue">
+    <em>{% if p.venue_short %}{{ p.venue_short }}{% else %}{{ p.venue }}{% endif %}</em>,
+    {{ p.year }}
+    {%- if p.status %}
+      <span class="pub-award">·&nbsp;{{ p.status | markdownify | strip_html | strip }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="pub-links">
+    {%- assign pdf = p.copy_local | default: p.copy_publisher -%}
+    {%- if pdf %}<a href="{{ pdf }}">[PDF]</a>{% endif -%}
+    {%- if p.doi %} <a href="https://doi.org/{{ p.doi }}">[DOI]</a>{% endif -%}
+  </div>
+</li>

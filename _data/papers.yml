@@ -1,0 +1,966 @@
+- title: "CofferOS: Hardening OS-level Virtualization with Rust"
+  authors: [
+    "Minkyu Jung",
+    "Chanshin Kwak",
+    "Junho Ahn",
+    "sunho.park",
+    "Changjun Lee",
+    "Jongyul Kim",
+    "jeehoon.kang",
+    "Youngjin Kwon",
+  ]
+  year: 2026
+  venue: "European Conference on Computer Systems"
+  venue_short: "EuroSys"
+
+- title: "Compositional Model-Driven Verification of Weakly Consistent Distributed Systems"
+  authors: [
+    "Bryant J. Curto",
+    "jeonghyeon.kim",
+    "Alan Wang",
+    "Gijung Im",
+    "Jieung Kim",
+    "jeehoon.kang",
+    "Ji-Yong Shin",
+  ]
+  year: 2025
+  venue: "Workshop on Programming Languages and Operating Systems"
+  venue_short: "PLOS"
+
+- title: "Revamping Verilog Semantics for Foundational Verification"
+  authors: [
+    "Joonwon Choi",
+    "jaewoo.kim",
+    "jeehoon.kang",
+  ]
+  cofirst_authors: [1, 2]
+  year: 2025
+  status: "**Distinguished Paper Award**"
+  venue: "Object-oriented Programming, Systems, Languages, and Applications"
+  venue_short: "OOPSLA"
+
+- title: "PyTorchSim: A Comprehensive, Fast, and Accurate NPU Simulation Framework"
+  authors: [
+    "Wonhyuk Yang",
+    "Yunseon Shin",
+    "Okkyun Woo",
+    "Geonwoo Park",
+    "Hyungkyu Ham",
+    "jeehoon.kang",
+    "Jongse Park",
+    "Gwangsun Kim",
+  ]
+  year: 2025
+  venue: "IEEE/ACM International Symposium on Microarchitecture"
+  venue_short: "MICRO"
+
+- title: "Analyzing and Enhancing ArckFS: An Anecdotal Example of Benefits of Artifact Evaluation"
+  authors: [
+    "jonguk.jeon",
+    "subeen.park",
+    "Sanidhya Kashyap",
+    "Sudarsun Kannan",
+    "Diyu Zhou",
+    "jeehoon.kang",
+  ]
+  cofirst_authors: [1, 2]
+  corresponding_authors: [5, 6]
+  year: 2025
+  status: "short paper"
+  doi: 10.1145/3731569.3768291
+  copy_local: https://drive.google.com/file/d/1Qfy1TQaTpjfBqHrvBeBLzj7na8QUu7Ju/view?usp=sharing
+  artifact_local:
+  - name: ArckFS+
+    url: https://github.com/psb0623/trio-sosp23-ae
+  venue: "Symposium on Operating Systems Principles"
+  venue_short: "SOSP"
+  abstract:
+    "We analyze and enhance Trio and ArckFS by Zhou et al. (SOSP 2023), high-performance NVM file system architecture and file system. A group of authors from KAIST initiated this study through a careful review of the paper and the released artifact, seeking to enhance the Trio work. Their analysis identifies (1) insufficient clarity in the paper on the handling of multi-inode operations, and (2) several implementation bugs in ArckFS that cause occasional operation failures or potential crash inconsistencies during inode creation.
+    <br />
+    Through close collaboration between the KAIST and Trio authors, we have enhanced the Trio work. (1) We clarify a few relevant rules for ArckFS to handle multi-inode operations. (2) We develop patches for the identified bugs, which essentially maintain the performance claims made in the Trio paper. Our study highlights the crucial role of artifact evaluation in systems research and its potential benefits."
+
+- title: "Scalable Address Spaces using Concurrent Interval Skiplist"
+  authors: [
+    "taewoo.kim",
+    "Youngjin Kwon",
+    "jeehoon.kang",
+  ]
+  year: 2025
+  doi: 10.1145/3731569.3764807
+  copy_local: https://drive.google.com/file/d/1TOBl8ECtRV_TQ7xc3AHvUafl9Wv5VWja/view?usp=sharing
+  artifact_local:
+  - name: interval-vm
+    url: https://github.com/kaist-cp/interval-vm
+  venue: "Symposium on Operating Systems Principles"
+  venue_short: "SOSP"
+  abstract:
+    "A kernel's address space design can significantly bottleneck multi-threaded applications, as address space operations such as mmap() and munmap() are serialized by coarse-grained locks like Linux's mmap_lock. Such locks have long been known as one of the most intractable contention points in memory management. While prior works have attempted to address this issue, they either fail to sufficiently parallelize operations or are impractical for real-world kernels.
+    <br />
+    We present the first scalable and practical address space design that parallelizes critical operations. We identify key scalability bottlenecks—many of which extend beyond address spaces—and address them with targeted solutions. At its core is the concurrent interval skiplist, a new data structure that integrates mapping and locking for parallel interval operations. We implement our design on Linux 6.8 and evaluate it on a dual-socket 48-core machine. Our results show a significant throughput improvement of 13.1× for an mmap() microbenchmark, 4.49× for LevelDB, 3.19× for the Apache web server, 1.47× for Metis MapReduce, and 1.27× for Psearchy text indexing."
+
+- title: "Leveraging Immutability to Validate Hazard Pointers for Optimistic Traversals"
+  authors: [
+    "janggun.lee",
+    "jeonghyeon.kim",
+    "jeehoon.kang",
+  ]
+  year: 2025
+  tags: [
+    "gc",
+  ]
+  website: /gc
+  doi: 10.1145/3729247
+  copy_local: https://drive.google.com/file/d/1Z2n0JIUxy72goVWo4Qa77a0PVgqZjppr/view?usp=sharing
+  artifact_local:
+  - name: proofs
+    url: https://github.com/kaist-cp/smr-verification
+  - name: benchmark
+    url: https://github.com/kaist-cp/smr-benchmark
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  abstract:
+    "Hazard pointers (HP) is one of the earliest manual memory reclamation algorithms for concurrent data structures. It is widely used for its robustness: memory overhead is bounded (e.g., by the number of threads). To access a node, threads first announce the protection of each to-be-accessed node, which prevents its reclamation. After announcement, they validate the node's reachability from the root to ensure that no threads have missed the announcement and reclaimed it. Traversal-based data structures typically takes a marking-based validation strategy. This strategy uses a node's mark to indicate whether the node is to be detached. Unmarked nodes are considered safe to traverse as both the node and its successors are still reachable, while marked nodes are considered unsafe. However, this strategy is inapplicable to the efficient optimistic traversal strategy that skips over marked nodes.
+    <br />
+    We propose a new validation strategy for HP that supports lock-free data structures with optimistic traversal, such as lists, trees, and skip lists. The key idea is to exploit the immutability of marked nodes, and validate their reachability at once by checking the reachability of the most recent unmarked node. To ensure correctness, we prove the safety of Harris's list protected with the new strategy in Rocq using the Iris separation logic framework. We show that the new strategy's performance is competitive with state-of-the-art reclamation algorithms when applied to data structures with optimistic traversal, while remaining simple and robust."
+
+- title: "Verifying General-Purpose RCU for Reclamation in Relaxed Memory Separation Logic"
+  authors: [
+    "jaehwang.jung",
+    "sunho.park",
+    "janggun.lee",
+    "jeho.yeon",
+    "jeehoon.kang",
+  ]
+  status: "**Distinguished Paper Award**"
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2025
+  tags: [
+    "gc",
+  ]
+  website: /gc
+  doi: 10.1145/3729246
+  copy_local: https://drive.google.com/file/d/1Nl2rpVOuk2yfticSfFFLQJ2C7SNwhivi/view?usp=sharing
+  abstract:
+    "Read-Copy-Update (RCU) is a critical synchronization mechanism for concurrent data structures, enabling efficient deferred memory reclamation. However, implementing and using RCU correctly is challenging due to its inherent concurrency complexities. While previous work verified RCU, they either relied on unrealistic assumptions of sequentially consistent (SC) memory model or lacked three key features of general-purpose RCU libraries: modular specification, switchable critical sections, and concurrent writer support.
+    <br />
+    We present the first formal verification of a general-purpose RCU in realistic <em>relaxed memory consistency</em> (RMC), addressing the challenges posed by these features. To achieve modular specification that encompasses relaxed behaviors, we extend existing SC specifications to account for explicit synchronization. To support switchable critical sections, which require read-after-write (RAW) synchronization, we introduce a reasoning principle for RAW-synchronizing <em>SC fences</em>. Using this principle, we also present the first formal verification of Peterson's mutex in RMC. To support concurrent writers performing partially ordered writes, we avoid assuming a total order of links and instead formulate invariants based on per-node incoming link histories. Our proofs are mechanized in the iRC11 relaxed memory separation logic, built upon Iris, in Rocq."
+
+- title: "Verifying Lock-Free Traversals in Relaxed Memory Separation Logic"
+  authors: [
+    "sunho.park",
+    "jaehwang.jung",
+    "janggun.lee",
+    "jeehoon.kang",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2025
+  doi: 10.1145/3729248
+  copy_local: https://drive.google.com/file/d/1cIfG5qH8HRNDf4cMAxYsrpJks7-yZKdE/view?usp=sharing
+  abstract:
+    "We report the first formal verification of a lock-free list, skiplist, and a skiplist-based priority queue against a strong specification in relaxed memory consistency (RMC). RMC allows relaxed behaviors in which memory accesses may be reordered with other operations, posing two significant challenges for the verification of lock-free traversals. (1) <em>Specification challenge</em>: formulating a specification that is flexible enough to capture relaxed behaviors, yet simple enough to be easily understood and used. We address this challenge by proposing the <em>per-key linearizable history specification</em> that enforces a total order of operations for each key that respects causality, rather than a total order of all operations. (2) <em>Verification challenge</em>: devising verification techniques for reasoning about the reachability of edges for traversing threads, which can read stale edges due to relaxed behaviors. We address this challenge by introducing the <em>shadowed-by relation</em> that formalizes the notion of outdated edges. This relation enables us to establish a total order of edges and thus their associated operations for each key, required to satisfy the strong specification. All our proofs are mechanized on the iRC11 relaxed memory separation logic, built on the Iris framework in Rocq."
+
+- title: "Lilo: A Higher-Order, Relational Concurrent Separation Logic for Liveness"
+  authors: [
+    "Dongjae Lee",
+    "janggun.lee",
+    "Taeyoung Yoon",
+    "Minki Cho",
+    "jeehoon.kang",
+    "Chung-Kil Hur",
+  ]
+  year: 2025
+  venue: "Object-oriented Programming, Systems, Languages, and Applications"
+  venue_short: "OOPSLA"
+  doi: 10.1145/3720525
+  copy_local: https://sf.snu.ac.kr/publications/lilo.pdf
+  abstract:
+    "Concurrent separation logic (CSL) has excelled in verifying safety properties across various applications, yet its application to liveness properties remains limited. While existing approaches like TaDA Live and Fair Operational Semantics (FOS) have made significant strides, they still face limitations. TaDA Live struggles to verify certain classes of programs, particularly concurrent objects with non-local linearization points, and lacks support for general liveness properties such as \"good things happen infinitely often\". On the other hand, FOS's scalability is hindered by the absence of thread modular reasoning principles and modular specifications.
+    <br />
+    This paper introduces Lilo, a higher-order, relational CSL designed to overcome these limitations. Our core observation is that FOS helps us to maintain simple primitives for our logic, which enable us to explore design space with fewer restrictions. As a result, Lilo adapts various successful techniques from literature. It supports reasoning about non-terminating programs by supporting refinement proofs, and also provides Iris-style invariants and modular specifications to facilitate modular verification. To support higher-order reasoning without relying on step-indexing, we develop a technique called stratified propositions inspired by Nola. In particular, we develop novel abstractions for liveness reasoning that bring these techniques together in a uniform way. We show Lilo's scalability through case studies, including the first termination-guaranteeing modular verification of the elimination stack. Lilo and examples in this paper are mechanized in Coq."
+
+- title: "Design and Verification of Concurrent Memory Reclamation Algorithms"
+  authors: [
+    "jaehwang.jung",
+  ]
+  year: 2025
+  venue: "School of Computing, KAIST"
+  venue_short: "Ph.D. Dissertation"
+  copy_local: "https://drive.google.com/file/d/15UaCM5oPpeoeXe0g4JRML2K_2oE4Idqy/view?usp=sharing"
+  status: "**Outstanding PhD Thesis Award**"
+  tags: [
+    "gc",
+  ]
+  website: /gc
+  abstract:
+    "
+    Memory reclamation for optimistic concurrency in unmanaged programming languages is a challenging problem that poses subtle trade-offs.
+    For example, Hazard Pointers is memory-efficient but not applicable to a wide range of efficient data structures,
+    while reference counting provides an easy-to-use automatic interface but is slower than manual algorithms that are prone to usage errors leading to critical bugs.
+    This dissertation tackles such trade-offs among various performance characteristics and ease of use through novel algorithm designs and formal verification.
+    <br />
+    First, we introduce HP++, an extension of Hazard Pointers to improve its applicability.
+    Specifically, HP++ supports optimistic traversal algorithms while retaining the memory efficiency of Hazard Pointers
+    by under-approximating unreachability and patching up potentially unsafe accesses. Second, we present Concurrent Immediate Reference Counting (CIRC),
+    which achieves both high throughput and ease of use by wrapping the intricacy of fast manual algorithms in a safe and automatic interface of reference counting.
+    At the same time, CIRC features immediate recursive reclamation, which is essential for quickly reclaiming linked structures.
+    <br />
+    Finally, to enhance confidence in the correctness of performant but difficult manual reclamation methods, we formally verify their algorithm and usage in concurrent data structures.
+    Our approach is centered around modular specifications of memory reclamation algorithms based on concurrent separation logic,
+    which enables compositional verification of concurrent data structures with memory reclamation.
+    Furthermore, we extend our verification to relaxed memory consistency models,
+    addressing the complexity caused by instruction reordering in modern hardware architectures and compiler optimizations.
+    "
+
+
+- title: "Quantum Probabilistic Model Checking for Time-bounded Properties"
+  authors: [
+    "seungmin.jeon",
+    "kyeongmin.cho",
+    "Chan Gu Kang",
+    "janggun.lee",
+    "Hakjoo Oh",
+    "jeehoon.kang",
+  ]
+  venue: "Object-oriented Programming, Systems, Languages, and Applications"
+  venue_short: "OOPSLA"
+  year: 2024
+  doi: 10.1145/3689731
+  copy_local: https://drive.google.com/file/d/1fl23eke85dp61h43qnQEG4R69jaxgtfS/view?usp=sharing
+  # artifact_local:
+  abstract:
+    "Probabilistic model checking (PMC) is a verification technique for analyzing the properties of probabilistic systems. However, exisiting PMC techniques face challenges in verifying large systems with high accuracy. PMC struggles with state explosion, where the number of states grows exponentially with the size of the system, making large system verification infeasible. While statistical model checking (SMC) avoids this problem by simulation approach, it suffers from runtime explosion, needing numerous samples for high accuracy.
+    <br />
+    To address these limitations in verifying large systems with high accuracy, we present quantum probabilistic model checking (QPMC), the first method leveraging quantum computing for PMC. QPMC addresses state explosion by encoding PMC problems into quantum circuits that superpose states within qubits. Additionally, QPMC alleviates runtime explosion through Quantum Amplitude Estimation, efficiently estimating the probabilities of specified properties. We prove that QPMC is correct in solving PMC problems and achieves a quadratic speedup in time complexity compared to SMC."
+
+- title: "Principles of Byte-Addressable Persistency"
+  authors: [
+    "kyeongmin.cho",
+  ]
+  year: 2024
+  venue: "School of Computing, KAIST"
+  venue_short: "Ph.D. Dissertation"
+  copy_local: "https://kyeongmincho.com/assets/pdf/dissertation-screen.pdf"
+  status: "**Outstanding PhD Thesis Award**"
+  tags: [
+    "pmem",
+  ]
+  website: /pmem
+  abstract:
+    "
+    Persistent memory (PM) is an emerging storage technology that combines the performance of DRAM with the
+    durability of SSD, offering the benefits of both. A key feature of PM is its byte-addressable persistency, enabling
+    data to be efficiently loaded and stored with byte-level granularity. This capability is crucial for enhancing
+    performance by adapting various data structures and algorithms for DRAM to storage devices. However, designing
+    these approaches in PM presents significant challenges due to the potential for crashes, particularly in addressing
+    two types of persistency challenges: (1) at the instruction level, managing CPU instruction reordering that
+    complicates the understanding of persistent programs; and (2) at the object level, carefully designing and
+    composing data structures to prevent data loss while maintaining high performance.
+    <br />
+    This dissertation presents systematic programming principles to tackle these challenges through formal
+    abstractions for byte-addressable persistency, advancing the reliability and performance of PM systems. (1) To
+    address the challenge of managing CPU instruction reordering, we present Px86<small>view</small> and PArmv8<small>view</small>: hardware
+    persistency semantic models that formally standardize instruction descriptions for major architectures, Intel-x86
+    and Armv8, in a unified manner using the notion of views. Based on these models, we develop a model checker
+    to verify the correctness of several representative persistent programs. (2) To address the challenge of designing
+    crash-consistent and high-performance data structures, we present Memento: a programming framework for
+    PM that ensures generally applicable to various data structures and algorithms. We prove that data structures
+    designed using Memento are crash-consistent and perform comparably to existing hand-tuned alternatives.
+    "
+
+- title: "Taming shared mutable states of operating systems in Rust"
+  authors: [
+    "Jaemin Hong",
+    "sunghwan.shim",
+    "Sanguk Park",
+    "taewoo.kim",
+    "jungwoo.kim",
+    "Junsoo Lee",
+    "Sukyoung Ryu",
+    "jeehoon.kang",
+  ]
+  venue: "Science of Computer Programming"
+  year: 2024
+  doi: 10.1016/j.scico.2024.103152
+  artifact_local:
+  - name: rv6
+    url: https://github.com/kaist-cp/rv6
+  abstract:
+    "Operating systems (OSs) suffer from pervasive memory bugs. Their primary
+    source is shared mutable states, crucial to low-level control and
+    efficiency. The safety of shared mutable states is not guaranteed by C/C++,
+    in which legacy OSs are typically written. Recently, researchers have
+    adopted Rust into OS development to implement clean-slate OSs with fewer
+    memory bugs. Rust ensures the safety of shared mutable states that follow
+    the “aliasing XOR mutability” discipline via its type system. With the
+    success of Rust in clean-slate OSs, the industry has become interested in
+    rewriting legacy OSs in Rust. However, one of the most significant
+    obstacles to this goal is shared mutable states that are aliased AND
+    mutable (A&M). While they are essential to the performance of legacy OSs,
+    Rust does not guarantee their safety. Instead, programmers have identified
+    A&M states with the same reasoning principle dubbed an A&M pattern and
+    implemented its modular abstraction to facilitate safety reasoning. This
+    paper investigates modular abstractions for A&M patterns in legacy OSs. We
+    present modular abstractions for six A&M patterns in the xv6 OS. Our
+    investigation of Linux and clean-slate Rust OSs shows that the patterns are
+    practical, as all of them are utilized in Linux, and the abstractions are
+    original, as none of them are found in the Rust OSs. Using the
+    abstractions, we implemented xv6<sub>Rust</sub>, a complete rewrite of xv6
+    in Rust. The abstractions incur no run-time overhead compared to xv6 while
+    reducing the reasoning cost of xv6<sub>Rust</sub> to the level of the
+    clean-slate Rust OSs."
+
+- title: "Expediting Hazard Pointers with Bounded RCU Critical Sections"
+  authors: [
+    "jeonghyeon.kim",
+    "jaehwang.jung",
+    "jeehoon.kang",
+  ]
+  venue: "ACM Symposium on Parallelism in Algorithms and Architectures"
+  venue_short: "SPAA"
+  year: 2024
+  status: "**Best Paper Award**"
+  tags: [
+    "gc",
+  ]
+  website: /gc
+  doi: 10.1145/3626183.3659941
+  copy_local: https://drive.google.com/file/d/1nAnYJSmnK90blaLZ1179_Wx5Zwrj9XOy/view?usp=sharing
+  artifact_local:
+  - name: benchmark
+    url: https://github.com/kaist-cp/smr-benchmark
+
+  abstract:
+    "Reclamation schemes for concurrent data structures tackle the challenge of
+    synchronizing memory accesses and reclamation. Early schemes faced a
+    tradeoff between robustness and efficiency: hazard pointers (HP) bounds the
+    number of unreclaimed nodes, but it is inefficient due to per-node
+    protection; and RCU sacrifices robustness for efficiency as a single thread
+    may block the entire reclamation. Recent schemes attempt to break the
+    tradeoff by sending signals to blocking threads to abort their operations.
+    However, they are (1) inefficient due to starvation in long-running
+    operations and frequent signals, and (2) inapplicable to a wide class of
+    data structures.
+    <br />
+    We design a novel reclamation scheme that overcomes the above limitations.
+    To address the long-running operations and applicability, we propose
+    <em>HP-RCU</em>, integrating RCU-expedited traversal that alternates between HP and
+    RCU phases. To additionally ensure robustness against stalled threads, we
+    develop <em>HP-BRCU</em> by modularly replacing RCU with bounded RCU (BRCU) that
+    efficiently bounds the duration of RCU phases by rarely sending signals. We
+    show that HP-BRCU is robust, widely applicable, and as efficient as RCU,
+    outperforming robust schemes across various workloads."
+
+- title: "Concurrent Immediate Reference Counting"
+  authors: [
+    "jaehwang.jung",
+    "jeonghyeon.kim",
+    "Matthew J. Parkinson",
+    "jeehoon.kang",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2024
+  tags: [
+    "gc",
+  ]
+  website: /gc
+  doi: 10.1145/3656383
+  copy_local: https://drive.google.com/file/d/1n7qOwBXVNZptiO8Rul6i3qX09msmT30E/view?usp=sharing
+  artifact_local:
+  - name: benchmark
+    url: https://github.com/kaist-cp/smr-benchmark
+
+  abstract:
+    "Memory management for optimistic concurrency in unmanaged programming
+    languages is challenging. Safe memory reclamation (SMR) algorithms help
+    address this, but they are difficult to use correctly. Automatic reference
+    counting provides a simpler interface, but it has been less efficient than
+    SMR algorithms. Recently, there has been a push to apply the optimizations
+    used in garbage collectors for managed languages to elide reference count
+    updates from local references. Notably, Fast Reference Counter, OrcGC, and
+    Concurrent Deferred Reference Counting use SMR algorithms to protect local
+    references by deferring decrements or reclamation. While they show a
+    significant performance improvement, their use of deferral may result in
+    growing memory usage due to slow reclamation of linked structures, and
+    suboptimal performance in update-heavy workloads.
+    <br />
+    We present <em>Concurrent Immediate Reference Counting</em> (CIRC), a new
+    combination of SMR algorithms with reference counting. CIRC employs
+    deferral like other modern methods, but it avoids their problems with novel
+    algorithms for (1) immediately reclaiming linked structures recursively by
+    tracking the reachability of each object, and (2) applying decrements
+    immediately and deferring only the reclamation. Our experiments show that
+    CIRC's memory usage does not grow over time and is only slightly higher
+    than the underlying SMR. Moreover, CIRC further narrows the performance gap
+    between the underlying SMR, positioning it as a promising solution to safe
+    automatic memory management for highly concurrent data structures in
+    unmanaged languages."
+
+- title: "A Proof Recipe for Linearizability in Relaxed Memory Separation Logic"
+  authors: [
+    "sunho.park",
+    "jaewoo.kim",
+    "Ike Mulder",
+    "jaehwang.jung",
+    "janggun.lee",
+    "Robbert Krebbers",
+    "jeehoon.kang",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2024
+  doi: 10.1145/3656384
+  copy_local: https://drive.google.com/file/d/1XhEQz5khMmTsMEyu2xn_BNgaPBAQdZga/view?usp=sharing
+  artifact_local:
+  - name: proofs
+    url: https://github.com/kaist-cp/relaxed-memory-separation-logic
+  abstract:
+    "Linearizability is the de facto standard for correctness of concurrent
+    objects—it essentially says that all the object's operations behave as if
+    they were atomic. There have been a number of recent advances in developing
+    increasingly strong linearizability specifications for relaxed memory
+    consistency (RMC), but scalable <em>proof methods</em> for these specifications
+    do not exist due to the challenges arising from out-of-order executions
+    (requiring event reordering) and selected synchronization (requiring tracking
+    of view transfers).
+    <br />
+    We propose a proof recipe for the <em>linearizable history specifications</em>
+    by Dang et al. in the Iris-based iRC11 concurrent separation logic in Coq.
+    Key to our proof recipe is the notion of <em>object modification order</em> (OMO),
+    which generalizes the modification order of the C11 memory model to an object-local
+    setting. Using OMO we minimize the conditions that need to be proved for event
+    reordering. To enable proof reuse for concurrent libraries that are built on
+    top of others, OMO provides the novel notion of a <em>commit-with relation</em>
+    that connects the linearization points of the lower and upper libraries.
+    Using our recipe, we verify the linearizability of the Michael–Scott queue,
+    the elimination stack, and Folly’s MPMC queue in RMC for the first time; and verify
+    stronger specifications of a spinlock and atomic reference counting in RMC than prior work."
+
+- title: "Modular Hardware Design of Pipelined Circuits with Hazards"
+  authors: [
+    "minseong.jang",
+    "jungin.rhee",
+    "woojin.lee",
+    "shuangshuang.zhao",
+    "jeehoon.kang",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2024
+  doi: 10.1145/3656378
+  copy_local: https://drive.google.com/file/d/11o_gVKuIrsUmqgqX6KZNzhXI1h1fMzmd/view?usp=sharing
+  tags: [
+    "hardware",
+  ]
+  website: /hardware
+  abstract:
+    "Modular design is critical in reducing hardware designer's cognitive load and
+    development cost. However, it is challenging to modularize high-performance
+    pipelined circuits with structural, data, and control hazards because their
+    resolution---stalling, and bypassing, and discard-and-restarting---introduce
+    cross-stage dependencies. The dependencies could potentially mandate monolithic
+    control logic and create combinational loops, hindering modular design. An
+    effective method to modularize pipelined circuits is valid-ready interfaces, but
+    they apply to a relatively simple form of pipelined circuits only with structural
+    hazards.
+    <br />
+    We propose hazard interfaces, a generalization of valid-ready interfaces that can
+    modularize pipelined circuits not only with structural but also with data and control
+    hazards. The key idea is enveloping the cross-stage dependencies within interfaces.
+    We also design combinators for hazard interfaces in the style of map-reduce that
+    facilitate decomposition of control logic. We implement a compiler (to synthesizable
+    Verilog) for a prototype language supporting hazard interfaces and combinators,
+    and design a sound and efficient type checker that proves the absence of combinational
+    loops. With case studies on 5-stage RISC-V CPU core and 100Gbps Ethernet NIC,
+    we demonstrate that hazard interfaces indeed facilitate modular design while
+    incurring no noticeable cost in performance, power, and area over reference
+    designs in Chisel and Verilog."
+
+- title: "Modular Verification of Safe Memory Reclamation in Concurrent Separation Logic"
+  authors: [
+    "jaehwang.jung",
+    "janggun.lee",
+    "jaemin.choi",
+    "jaewoo.kim",
+    "sunho.park",
+    "jeehoon.kang",
+  ]
+  venue: "Object-oriented Programming, Systems, Languages, and Applications"
+  venue_short: "OOPSLA"
+  year: 2023
+  tags: [
+    "gc",
+  ]
+  website: /gc
+  doi: 10.1145/3622827
+  copy_local: https://drive.google.com/file/d/1hBjJ6nhFYiTJ1KI5u7i8MvLPznysBGSD/view?usp=sharing
+  artifact_local:
+  - name: proofs
+    url: https://github.com/kaist-cp/smr-verification
+
+  abstract:
+    "Formal verification is an effective method to address the challenge of
+    designing correct and efficient concurrent data structures. But
+    verification efforts often ignore <em>memory reclamation</em>, which
+    involves nontrivial synchronization between concurrent accesses and
+    reclamation. When incorrectly implemented, it may lead to critical safety
+    errors such as use-after-free and the ABA problem. Semi-automatic safe
+    memory reclamation schemes such as hazard pointers and RCU encapsulate the
+    complexity of manual memory management in modular interfaces. However, this
+    modularity has not been carried over to formal verification.
+    <br />
+    We propose modular specifications of hazard pointers and RCU, and formally
+    verify realistic implementations of them in concurrent separation logic.
+    Specifically, we design abstract predicates for hazard pointers that
+    capture the meaning of <em>validating</em> the protection of nodes, and
+    those for RCU that support <em>optimistic traversal</em> to possibly
+    retired nodes. We demonstrate that the specifications indeed facilitate
+    modular verification in three criteria: compositional verification, general
+    applicability, and easy integration. In doing so, we present the first
+    formal verification of Harris's list, the Harris-Michael list, the
+    Chase-Lev deque, and RDCSS with reclamation. We report the Coq
+    mechanization of all our results in the Iris separation logic framework."
+
+- title: "Applying Hazard Pointers to More Concurrent Data Structures"
+  authors: [
+    "jaehwang.jung",
+    "janggun.lee",
+    "jeonghyeon.kim",
+    "jeehoon.kang",
+  ]
+  venue: "ACM Symposium on Parallelism in Algorithms and Architectures"
+  venue_short: "SPAA"
+  year: 2023
+  tags: [
+    "gc",
+  ]
+  doi: 10.1145/3558481.3591102
+  website: /gc
+  copy_local: https://drive.google.com/file/d/1t2SkkT2sV2bky3sLrhkBEahAzmwarjwz/view?usp=sharing
+  copy_publisher: https://dl.acm.org/doi/10.1145/3558481.3591102
+  artifact_local:
+  - name: development
+    url: https://github.com/kaist-cp/hp-plus
+  - name: benchmark
+    url: https://github.com/kaist-cp/smr-benchmark
+
+  abstract:
+    "Hazard pointers is a popular semi-manual memory reclamation scheme for
+    concurrent data structures, where each accessing thread announces the
+    protection of each object to access and validates that the pointer is not
+    already freed. Validation is typically done by <em>over-approximating</em>
+    unreachability: if an object seems to be unreachable from the root of the
+    data structure, the protecting thread decides not to access the object as
+    it might have been freed. However, many efficient data structures are
+    incompatible with validation by over-approximation as their <em>optimistic
+    traversal</em> strategy intentionally ignores the warning of unreachability
+    to achieve better performance.
+    <br />
+    We design HP++, an extension to
+    hazard pointers that supports optimistic traversal. The key idea is
+    <em>under-approximating</em> unreachability during validation and
+    <em>patching up</em> the potentially unsafe accesses arising from
+    false-negatives. Thanks to optimistic traversal, data structures with HP++
+    outperform the same-purpose data structures with HP under contention while
+    consuming a similar amount of memory."
+
+  changelog:
+  - "Figure 8: Optimized HP++ SkipList."
+  - "Figure 9: Fixed Y-axis labels."
+  - "Algorithm 4: Fixed the ABA problem involving anchor_next."
+
+- title: "Memento: A Framework for Detectable Recoverability in Persistent Memory"
+  authors: [
+    "kyeongmin.cho",
+    "seungmin.jeon",
+    "Azalea Raad",
+    "jeehoon.kang",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2023
+  tags: [
+    "pmem",
+    "memento",
+  ]
+  doi: 10.1145/3591232
+  copy_local: https://drive.google.com/file/d/1LaXKo1w3fHF2-ra7EA5d24ucCx1kRE3Q/view?usp=share_link
+  artifact_local:
+  - name: development
+    url: https://github.com/kaist-cp/memento
+  website: /pmem
+
+  abstract: "Persistent memory (PM) is an emerging class of storage technology that combines the performance
+            of DRAM with the durability of SSD, offering the best of both worlds. This had led to a surge of
+            research on persistent objects in PM. Among such persistent objects, concurrent data structures (DSs)
+            are particularly interesting thanks to their performance and scalability. One of the most widely used
+            correctness criteria for persistent concurrent DSs is <em>detectable recoverability</em>, ensuring both
+            thread safety (for correctness in non-crashing concurrent executions) and crash consistency (for
+            correctness in crashing executions). However, the existing approaches to designing detectably recoverable
+            concurrent DSs are either limited to simple algorithms or suffer from high runtime overheads.
+            <br />
+            We present Memento: a <em>general</em> and <em>high-performance</em> programming framework for detectably
+            recoverable concurrent DSs in PM. To ensure general applicability to various DSs, Memento supports
+            primitive operations such as checkpoint and compare-and-swap and their composition with control constructs.
+            To ensure high performance, Memento employs a timestamp-based recovery strategy that requires fewer writes
+            and flushes to PM than the existing approaches. We formally prove that Memento ensures detectable
+            recoverability in the presence of crashes. To showcase Memento, we implement a lock-free stack, list, queue,
+            and hash table, and a combining queue that detectably recovers from random crashes in stress tests and
+            performs comparably to existing hand-tuned persistent DSs with and without detectable recoverability.
+            "
+
+- title: "ShakeFlow: Functional Hardware Description with Latency-Insensitive Interface Combinators"
+  authors: [
+    "sungsoo.han",
+    "minseong.jang",
+    "jeehoon.kang",
+  ]
+  cofirst_authors: [1, 2]
+  venue: "The International Conference on Architectural Support for Programming Languages and Operating Systems"
+  venue_short: "ASPLOS"
+  year: 2023
+  tags: [
+    "hardware",
+  ]
+  website: /hardware
+  doi: 10.1145/3575693.3575701
+  copy_local: https://drive.google.com/file/d/17kBZxz7XgfQ4DjBwW0GvD-e0DHwK1N85/view?usp=sharing
+  artifact_local:
+  - name: development
+    url: https://github.com/kaist-cp/shakeflow
+  abstract: "Functional programming’s benefits for hardware description have long been recognized in the literature. In particular, functional hardware description languages provide combinators such as maps and filters to facilitate the compositional description of circuits. However, it is challenging to apply functional programming with combinators to complex circuits with latency-insensitive interfaces such as valid/ready interfaces due to the cyclic nature of their forward and backward ports.
+
+In this work, we present ShakeFlow: the first functional hardware description language supporting latency-insensitive interface combinators. ShakeFlow provides extensible support for custom interfaces and combinators and a compiler to synthesizable Verilog and FIRRTL. We port a part of the BaseJump STL library and the Corundum 100Gbps NIC from (System)Verilog to ShakeFlow, reducing the code size by 38% and 26%, respectively. By experimenting with Corundum, we demonstrate that ShakeFlow is capable of designing realistic circuits, and porting to ShakeFlow does not incur significant resource and performance overhead."
+
+- title: "Compass: Strong and Compositional Library Specifications in Relaxed Memory Separation Logic"
+  authors: [
+    "Hoang-Hai Dang",
+    "jaehwang.jung",
+    "jaemin.choi",
+    "Duc-Than Nguyen",
+    "William Mansky",
+    "jeehoon.kang",
+    "Derek Dreyer",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2022
+  doi: 10.1145/3519939.3523451
+  copy_local: https://plv.mpi-sws.org/compass/paper.pdf
+  website: https://plv.mpi-sws.org/compass/
+
+- title: "Continuous verification of system of systems with collaborative MAPE-K pattern and probability model slicing"
+  authors: [
+    "Jiyoung Song",
+    "jeehoon.kang",
+    "Sangwon Hyun",
+    "Eunkyoung Jee",
+    "Doo-Hwan Bae",
+  ]
+  venue: "Information and Software Technology"
+  year: 2022
+  doi: 10.1016/j.infsof.2022.106904
+
+- title: "Simuliris: A Separation Logic Framework for Verifying Concurrent Program Optimizations"
+  authors: [
+    "Lennard Gäher",
+    "Michael Sammler",
+    "Simon Spies",
+    "Ralf Jung",
+    "Hoang-Hai Dang",
+    "Robbert Krebbers",
+    "jeehoon.kang",
+    "Derek Dreyer",
+  ]
+  venue: "ACM SIGPLAN Symposium on Principles of Programming Languages"
+  venue_short: "POPL"
+  year: 2022
+  status: "**Distinguished Paper Award**"
+  doi: 10.1145/3498689
+  copy_local: https://iris-project.org/pdfs/2022-popl-simuliris.pdf
+  copy_publisher: https://dl.acm.org/doi/abs/10.1145/3498689
+  website: https://iris-project.org/
+
+- title: "Revamping Hardware Persistency Models: View-Based and Axiomatic Persistency Models for Intel-x86 and Armv8"
+  authors: [
+    "kyeongmin.cho",
+    "Sung-Hwan Lee",
+    "Azalea Raad",
+    "jeehoon.kang",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2021
+
+  tags: [
+    "pmem",
+  ]
+  doi: 10.1145/3453483.3454027
+  copy_local: https://drive.google.com/file/d/1C3j8mlfcyuFUW16J-BSiZ6h_aJdq_s5d/view?usp=sharing
+  artifact_local:
+  - name: proofs
+    url: https://github.com/kaist-cp/view-hw
+  - name: model checker
+    url: https://github.com/kaist-cp/rmem-persistency
+  website: /pmem
+
+  abstract: "Non-volatile memory (NVM) is a cutting-edge storage technology that promises the
+             performance of DRAM with the durability of SSD. Recent work has proposed several
+             <em>persistency models</em> for mainstream architectures such as Intel-x86 and Armv8,
+             describing the order in which writes are propagated to NVM. However, these models have
+             several limitations; most notably, they either lack operational models or do not support
+             persistent synchronization patterns.
+             <br />
+             We close this gap by revamping the existing persistency models. First, inspired by the
+             recent work on promising semantics, we propose a <em>unified operational style</em> for
+             describing  persistency using <em>views</em>, and develop view-based operational
+             persistency models for Intel-x86 and Armv8, thus presenting the <em>first</em> operational
+             model for Armv8 persistency. Next, we propose a <em>unified axiomatic style</em> for
+             describing hardware persistency, allowing us to recast and repair the existing axiomatic
+             models of Intel-x86 and Armv8 persistency. We prove that our axiomatic models are equivalent
+             to the authoritative semantics reviewed by Intel and Arm engineers. We further prove that
+             each axiomatic hardware persistency model is equivalent to its operational counterpart.
+             Finally, we develop a persistent model checking algorithm and tool, and use it to verify
+             several representative examples."
+
+- title: "A Marriage of Pointer- and Epoch-Based Reclamation"
+  authors: [
+    "jeehoon.kang",
+    "jaehwang.jung",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2020
+
+  tags: [
+    "gc",
+  ]
+  website: /gc
+
+  doi: 10.1145/3385412.3385978
+  copy_local: https://drive.google.com/file/d/1PlTzqi1U9bhEJRBXc8VzegFUsO57Cydh
+  artifact_local:
+  - name: benchmark
+    url: https://github.com/kaist-cp/smr-benchmark
+
+  abstract: "All pointer-based nonblocking concurrent data structures should deal with the problem
+             of <em>safe memory reclamation</em>: before reclaiming a memory block, a thread should
+             ensure no other threads hold a local pointer to the block that may later be
+             dereferenced.  Various safe memory reclamation schemes have been proposed in the
+             literature, but none of them satisfy the following desired properties at the same time:
+             <em>(i) robust</em>: a non-cooperative thread does not prevent the other threads from
+             reclaiming an unbounded number of blocks; <em>(ii) fast</em>: it does not incur
+             significant time overhead; <em>(iii) compact</em>: it does not incur significant space
+             overhead; <em>(iv) self-contained</em>: it neither relies on special hardware/OS
+             supports nor intrusively affects execution environments; and <em>(v) widely
+             applicable</em>: it supports many data structures.
+             <br />
+             We introduce PEBR, which we believe is the first scheme that satisfies all the
+             properties above.  PEBR is inspired by Snowflake's hybrid design of pointer- and
+             epoch-based reclamation schemes (PBR and EBR, resp.) that is mostly robust, fast, and
+             compact but neither self-contained nor widely applicable.  To achieve
+             self-containedness, we design algorithms using only the standard C/C++ concurrency
+             features and process-wide memory fence.  To achieve wide applicability, we characterize
+             PEBR's requirement for safe reclamation that is satisfied by a variety of data
+             structures, including Harris's and Harris-Herlihy-Shavit's lists that are not supported
+             by PBR.  We experimentally evaluate whether PEBR is fast and robust using
+             microbenchmarks, for which PEBR performs comparably to the state-of-the-art schemes."
+
+- title: "CompCertM: CompCert with Lightweight Modular Verification and Multi-Language Linking"
+  authors: [
+    "Youngju Song",
+    "Minki Cho",
+    "Dongjoo Kim",
+    "Yonghyun Kim",
+    "jeehoon.kang",
+    "Chung-Kil Hur",
+  ]
+  venue: "ACM SIGPLAN Symposium on Principles of Programming Languages"
+  venue_short: "POPL"
+  year: 2020
+  doi: 10.1145/3371091
+  copy_local: https://sf.snu.ac.kr/publications/compcertm.pdf
+  website: https://sf.snu.ac.kr/compcertm/
+
+- title: "Stacked Borrows: An Aliasing Model for Rust"
+  authors: [
+    "Ralf Jung",
+    "Hoang-Hai Dang",
+    "jeehoon.kang",
+    "Derek Dreyer",
+  ]
+  venue: "ACM SIGPLAN Symposium on Principles of Programming Languages"
+  venue_short: "POPL"
+  year: 2020
+  doi: 10.1145/3371109
+  copy_local: https://plv.mpi-sws.org/rustbelt/stacked-borrows/paper.pdf
+  website: https://plv.mpi-sws.org/rustbelt/stacked-borrows/
+
+- title: "Enveloping Implicit Assumptions of Intrusive Data Structures within Ownership Type System"
+  authors: [
+    "Keunhong Lee",
+    "jeehoon.kang",
+    "Wonsup Yoon",
+    "Joongi Kim",
+    "Sue Moon",
+  ]
+  venue: "Workshop on Programming Languages and Operating Systems"
+  venue_short: "PLOS"
+  year: 2019
+
+  doi: 10.1145/3365137.3365403
+  copy_publisher: https://dl.acm.org/doi/10.1145/3365137.3365403
+
+- title: "Promising-ARM/RISC-V: a simpler and faster operational concurrency model"
+  authors: [
+    "Christopher Pulte",
+    "Jean Pichon-Pharabod",
+    "jeehoon.kang",
+    "Sung-Hwan Lee",
+    "Chung-Kil Hur",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2019
+
+  doi: 10.1145/3314221.3314624
+  copy_local: https://sf.snu.ac.kr/publications/promising-arm-riscv.pdf
+  website: https://sf.snu.ac.kr/promising-arm-riscv/
+
+- title: "Reconciling low-level features of C with compiler optimizations"
+  authors: [
+    "jeehoon.kang",
+  ]
+  venue: "Department of Computer Science and Engineering, Seoul National University, Korea"
+  venue_short: "Ph.D. Dissertation"
+  year: 2019
+
+  handle: 10371/151979
+  copy_local: https://sf.snu.ac.kr/jeehoon.kang/thesis/jeehoon.kang.phd.thesis.pdf
+  website: https://sf.snu.ac.kr/jeehoon.kang/thesis/
+
+- title: "Crellvm: Verified Credible Compilation for LLVM"
+  authors: [
+    "jeehoon.kang",
+    "Yoonseung Kim",
+    "Youngju Song",
+    "Juneyoung Lee",
+    "Sanghoon Park",
+    "Mark Dongyeon Shin",
+    "Yonghyun Kim",
+    "Sungkeun Cho",
+    "Joonwon Choi",
+    "Chung-Kil Hur",
+    "Kwangkeun Yi",
+  ]
+  cofirst_authors: [1, 2, 3]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2018
+
+  doi: 10.1145/3192366.3192377
+  copy_local: https://sf.snu.ac.kr/publications/crellvm.pdf
+  copy_publisher: https://dl.acm.org/citation.cfm?id=3192377
+  website: https://sf.snu.ac.kr/crellvm/
+
+- title: "Repairing Sequential Consistency in C/C++11"
+  authors: [
+    "Ori Lahav",
+    "Viktor Vafeiadis",
+    "jeehoon.kang",
+    "Chung-Kil Hur",
+    "Derek Dreyer",
+  ]
+  venue: "ACM SIGPLAN conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2017
+  status: "**Distinguished Paper Award**"
+
+  doi: 10.1145/3140587.3062352
+  copy_local: https://plv.mpi-sws.org/scfix/paper.pdf
+  copy_publisher: https://dl.acm.org/citation.cfm?id=3062352
+  website: https://plv.mpi-sws.org/scfix/
+
+- title: "A Promising Semantics for Relaxed-Memory Concurrency"
+  authors: [
+    "jeehoon.kang",
+    "Chung-Kil Hur",
+    "Ori Lahav",
+    "Viktor Vafeiadis",
+    "Derek Dreyer",
+  ]
+  venue: "ACM SIGPLAN Symposium on Principles of Programming Languages"
+  venue_short: "POPL"
+  year: 2017
+
+  doi: 10.1145/3009837.3009850
+  copy_local: https://sf.snu.ac.kr/publications/promising.pdf
+  copy_publisher: https://dl.acm.org/citation.cfm?id=3009850
+  website: https://sf.snu.ac.kr/promise-concurrency/
+
+- title: "Lightweight Verification of Separate Compilation"
+  authors: [
+    "jeehoon.kang",
+    "Yoonseung Kim",
+    "Chung-Kil Hur",
+    "Derek Dreyer",
+    "Viktor Vafeiadis",
+  ]
+  venue: "ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages"
+  venue_short: "POPL"
+  year: 2016
+
+  doi: 10.1145/2837614.2837642
+  copy_local: https://sf.snu.ac.kr/publications/sepcompcert.pdf
+  copy_publisher: https://dl.acm.org/citation.cfm?id=2837642
+  website: https://sf.snu.ac.kr/sepcompcert/
+
+- title: "A Formal C Memory Model Supporting Integer-Pointer Casts"
+  authors: [
+    "jeehoon.kang",
+    "Chung-Kil Hur",
+    "William Mansky",
+    "Dmitri Garbuzov",
+    "Steve Zdancewic",
+    "Viktor Vafeiadis",
+  ]
+  venue: "ACM SIGPLAN Conference on Programming Languages Design and Implementation"
+  venue_short: "PLDI"
+  year: 2015
+
+  doi: 10.1145/2813885.2738005
+  copy_local: https://sf.snu.ac.kr/publications/intptrcast.pdf
+  copy_publisher: https://dl.acm.org/citation.cfm?id=2738005
+  website: https://sf.snu.ac.kr/intptrcast/
+
+- title: "Global Sparse Analysis Framework"
+  authors: [
+    "Hakjoo Oh",
+    "Kihong Heo",
+    "Wonchan Lee",
+    "Woosuk Lee",
+    "Daejun Park",
+    "jeehoon.kang",
+    "Kwangkeun Yi",
+  ]
+  venue: "ACM Transactions on Programming Languages and Systems Volume 36, Issue 3"
+  venue_short: "TOPLAS"
+  year: 2014
+
+  doi: 10.1145/2590811
+  copy_publisher: https://dl.acm.org/citation.cfm?id=2590811
+  website: http://ropas.snu.ac.kr/sparseanalysis/
+
+- title: "A Dice Rolling Game on a Set of Tori"
+  authors: [
+    "jeehoon.kang",
+    "Suh-Ryung Kim",
+    "Boram Park",
+  ]
+  venue: "Electrical Journal of Combinatorics Volume 19, Issue 1"
+  year: 2012
+
+  doi: 10.37236/2082
+  copy_publisher: https://www.combinatorics.org/ojs/index.php/eljc/article/view/v19i1p54
