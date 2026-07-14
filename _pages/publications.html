@@ -16,12 +16,24 @@ author_profile: true
   </div>
 {% endif %}
 
-{% assign years = my_papers | map: "year" | uniq | sort | reverse %}
+{% assign preprints = my_papers | where: "preprint", true | sort: "year" | reverse %}
+{% assign published = my_papers | where_exp: "p", "p.preprint != true" %}
+
+{% if preprints.size > 0 %}
+  <h2 id="preprints">Preprints / Under Submission</h2>
+  <ul class="publication-list">
+  {% for paper in preprints %}
+    {% include publication-entry.html paper=paper me=me %}
+  {% endfor %}
+  </ul>
+{% endif %}
+
+{% assign years = published | map: "year" | uniq | sort | reverse %}
 
 {% for y in years %}
   <h2 id="year-{{ y }}">{{ y }}</h2>
   <ul class="publication-list">
-  {% assign year_papers = my_papers | where: "year", y %}
+  {% assign year_papers = published | where: "year", y %}
   {% for paper in year_papers %}
     {% include publication-entry.html paper=paper me=me %}
   {% endfor %}
