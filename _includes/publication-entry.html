@@ -20,6 +20,7 @@
   <div class="pub-links">
     {%- assign pdf = p.copy_local | default: p.copy_publisher -%}
     {%- if pdf %}<a href="{{ pdf }}">[PDF]</a>{% endif -%}
+    {%- if p.arxiv %} <a href="{{ p.arxiv }}">[arXiv]</a>{% endif -%}
     {%- if p.doi %} <a href="https://doi.org/{{ p.doi }}">[DOI]</a>{% endif -%}
   </div>
 </li>

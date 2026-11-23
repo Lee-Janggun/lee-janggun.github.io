@@ -6,7 +6,7 @@
   year: 2026
   preprint: true
   venue: "Under submission"
-  copy_local: /files/2026-ooo-multiprocessor-verification.pdf
+  arxiv: https://arxiv.org/abs/2607.18727
   abstract:
     "Out-of-order multiprocessor is a critical piece of modern hardware, and their verification must solve the following challenges. First, inter-core interleaving, in which the order their reads and writes reach shared memory is unrestricted. Second, intra-core out-of-order execution, in which instructions fire out of program order. The combination of the two yields weak outcomes, which no sequential execution explains, and modern ISA allows such behaviors to account for them. However, the microarchitecture even exhibits excess out-of-order executions, temporarily entering states forbidden by the ISA. While discarded later, such states complicate reasoning about the core in full-system verification. Prior works verify a range of processor designs, while none have performed unbounded verification for out-of-order multiprocessor exhibiting such weak outcomes.
     <br />
