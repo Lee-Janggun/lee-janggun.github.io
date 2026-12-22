@@ -50,7 +50,14 @@
 
     .pub-title    { font-weight: 600; }
     .pub-authors  { font-size: 0.95em; }
-    .pub-venue    { font-size: 0.9em;  color: #555; }
+    .pub-venue {
+      font-size: 0.9em;
+      color: #555;
+
+      html[data-theme="dark"] & {
+        color: var(--global-text-color);
+      }
+    }
     .pub-links    { font-size: 0.9em;  margin-top: 0.2rem; }
     .pub-award    { color: #b58900; font-weight: 500; }
   }
