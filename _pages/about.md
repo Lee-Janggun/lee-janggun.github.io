@@ -14,3 +14,5 @@ My interest lies in formal verification low-level concurrent data structures and
 I am especially interested in modular and automatic verification of them using separation logic such as [Iris](https://iris-project.org).
 
 Currently, I am looking into verification of out-of-order multicore processors.
+
+Here is my [Curriculum Vitae]({{ '/files/cv.pdf' | relative_url }}).
